@@ -4,13 +4,15 @@
 
 ## 🎯 Objective
 
-Amass **100 credits** through trading, piracy, missions, or bounty hunting.
-
-Fear not exploring, players will always have the chance to get back in play even after losing their ships.
+Be the player with the most amount of credits.
 
 ---
 
-## 💰 Game setup
+## ✅ Game setup
+
+### Ship setup
+
+#### Quick setup
 
 Each player gets a ship with specs:
 
@@ -22,7 +24,18 @@ Each player gets a ship with specs:
 **Maneuver** 1 
 **Load** 1
 
-No cargo, no missions and 10 credits
+
+3 global missions, no cargo and 10 credits
+
+If playing with modules, one random ship module
+
+#### Advanced setup
+
+Each player choses a ship module for its ship
+
+Then distributes 10 tokens (3 ship points each) among variables in accordance to **Ship Specifications**
+
+### Locate ships and setup map
 
 Each player starts at a different space station or planet.
 
@@ -45,7 +58,7 @@ To achieve victory in Voidfarer, player must accumulate credits/points through v
 
 ---
 
-## 🚀 Ship Specifications
+## ⚠️ Ship Specifications
 
 When buying new ships, players distribute exactly **30 units** among the following specs. Each spec defines the fundamental capabilities of your vessel.
 
@@ -59,22 +72,38 @@ When buying new ships, players distribute exactly **30 units** among the followi
 | Maneuver | 1 (3), 2 (6), 3 (10)        | Allows in-place rotation movements on top of distance [level (points)].                 |
 | Load     | 1 (2), 2 (4), 3 (7), 4 (10) | Determines how many units of cargo the ship is certified to transport [level (points)]. |
 
-Distance cannot be higher than hull.
+Distance, Shield, Attack cannot be higher than hull.
+
+### Modules ### (WIP)
+
+Engineering optimizer (overpower): + 3
+Speciallized materials (strengh): + 3
+Extra shield force (energy booster): + 3
+Extra movement points (thrusters): + 3
+Extra attack points (overcharger): + 3
+Extra maneuverability point (gimbal): + 3
+Extra communications points (high gain): + 3
+Extra cargo bay: + 1
+Tracktor beam: < 🚀
+Cloaking device: 🚀 < 📟
+Attack evading (flares): ⚔️ - 🎲
+Comm scrambling (scrambler): 
 
 ---
 
-## 🧭 Movements
+## 🚀 Movements
 
 **Variables** Distance and Maneuver.
 
 Navigating the cold void requires precise distance calculations.
 
-In the preparation phase of the turn, the player can allocate points to Distance and Maneuver.
+In the preparation phase of the turn, the player can allocate points to modify Distance .
+
 Distance point are used to move the ship, no two points of distance can be used in the same tile, use manuever points for rotate more than once in the same tile.
 
 - 🚀 **Fixed movement:** Ships must move the exact Distance value currently set (no more, no less).
 - 🔄 **Mid-travel rotation:** At any point during movement, the player can spend Maneuver points allocated for the turn to rotate the ship in place, and then continue moving if movement points remain. Each point of Maneuver allow any number of rotations in a single hex.
-- ⚔️ **Attack interrupt:** Movement can be paused at any hex along the path to fire an attack (provided Attack points are allocated and a valid target is in arc). After resolving the attack, the ship continues moving with its remaining distance.
+- ⚔️ **Attack interrupt:** Movement can be paused at any hex along the path to fire an attack (provided Attack points are allocated and a valid target is in arc). After resolving the attack, the ship continues moving its remaining distance.
 - 💾 **Conservation:** Space has no friction, so, distance points are reset for the next turn.
 
 ---
@@ -95,6 +124,16 @@ Attacking cannot overpass a occupied hex tile.
 - **Receiving damage:** Damage points are first used to reduce the target's **Shield**. Any remaining damage is directed to the target's **Hull**. A ship is destroyed when its hull resistance reaches **0**.
 
 Once the ship shield is depleted, player receiving damage can direct the damage to any variable with points instead of the hull, in that case the variable receives all the damage and its value go to 0, in case of load bays, any cargo is lost.
+
+**Capturing resolution:**
+Capturer and victims roll **3d4s**. 
+If the capturer total roll is equal or higher than the victim’s, the capture succeeds.
+
+Cargo on the capturee can be moved to the capturing ship if space is available, and card mission if any is owned by capturer.
+While captured, all cargo can be sold and missions claimed.
+On each of his turns the captured player does a **3d4** roll, on any triplet he has the chance to escape.
+To actually escape he must defeat the capturer by rolling like **Capturing Resolution**.
+If wins the thief escape from capture with cargo that was left on his ship, he plays a normal turn.
 
 ---
 
@@ -137,14 +176,6 @@ For bribe to happen ships must be in each other comm range (if not the bribber r
 
 - **Tile-Share Theft:** Thievery can also be executed by occupying the exact same tile than another ship or within the comms range to the other ship.
 
-**Resolution:**
-Thieves and victims roll **3d4s**. 
-If the thief’s total roll is equal or higher than the victim’s, the thief succeeds.
-
-If the theft succeeds in a planet or station, a bounty mission is automatically issued against the thief.
-
-Thivery is the only way to have more than one mission card at a time.
-
 ---
 
 ## 🎲 Special Dice Events
@@ -153,6 +184,7 @@ Some dice combination on your **3d4** turn roll triggers special galaxy-wide ano
 
 | Dice Combination | Event                                                                            |
 | ---------------- | -------------------------------------------------------------------------------- |
+| Triple 4         | - If player has no ship, he recovers a ship with standard specs                  |
 | Even Doubles     | The player can do, up to the value of the remaining die, any combination of:     |
 |                  | - change resources on any combination of planets                                 |
 |                  | - move any space station                                                         |
@@ -164,9 +196,9 @@ Some dice combination on your **3d4** turn roll triggers special galaxy-wide ano
 ---
 
 If changing resources, new resources are reandomly picked from the resource pool.
-Planet can not sell resource of the same type of special buying.
+Planet can not sell resource of the same type it buys.
 
-## ☄️ Asteroids & Spatial Storms
+## 🪨/⚡ Asteroids & Spatial Storms
 
 The sector is filled with hazardous anomalies that challenge even the most experienced voidfarers.
 
@@ -185,6 +217,10 @@ The sector is filled with hazardous anomalies that challenge even the most exper
 ---
 
 ## 🌍 Planets & Space Stations
+
+Plante names: Riter, Kaelis, Oilia
+Space Station names: Nexus, Apex
+
 
 Ships can land on planets or dock at a space station.
 Docking ends movement and attacking is no longer possible.
@@ -206,11 +242,13 @@ If player cannot pay the passing fee, he must make a space movement turn.
 
 ---
 
-## Missions
+## 🎫 Missions
 
 When looking for a mission the player can chose to take mission card or if the planet allow can instead chose to do an exploration mission.
 
-### Exploration missions ###
+At any point in time a player can change ona of its global missions with the one in its cockpit.
+
+### Exploration missions ### (WIP)
 
 #### Free hostages ####
 
@@ -262,11 +300,6 @@ He can abandon the mission without any penalty, exiting through any corner witho
 
 ### Cargo missions ###
 
-**Planets**
-
-Plante names: Riter, Kaelis, Oilia
-Space Station names: Nexus, Apex
-
 * "Deliver 2 units of goods" = 2G => 2 units
 * "Deliver 2 units of minerals" = 2M => 2 units
 * "Deliver 2 units of tech" = 2T => 2 units
@@ -287,7 +320,9 @@ Space Station names: Nexus, Apex
 * "Deliver 3 units of minerals" = 3M => 3 units
 * "Deliver 3 units of tech" = 3T => 3 units
 
-***Reward*** units * 10 credits.
+* "Deliver 4 units of cargo" = 4* => 4 units
+
+***Reward*** units * 10 credits. (5 extra credits if player is already a **Trader**)
 
 ### Piracy missions ###
 
@@ -298,34 +333,71 @@ Space Station names: Nexus, Apex
 * Capture any one ship and deliver to a space station
 * Capture any one ship with 2 or more cargo and deliver to a space station
 
+***Reward*** 10 destroying the ship + units * 5 (for cargo) + 15 for delivery (5 extra credits if player is already a **Pirate**)
 
+### Any time missions ###
 
-### At any time ###
+#### Attacking mission ####
 
-Any player can destroy any other ship in a space combat.
+At any time a ship can attack any other ship in open space.
+If attacked player is **not a Pirate**, attacker becomes a **Pirate**.
+If attacked player is a **Pirate**, attacker becomes **Police**.
 
-***Reward*** 15 credits.
+Attacking in response to an pirate attack does not change the rol to **Police**
 
-### Bounty mission
+An attack finishes when given an attack, both ships passes both turns out of attacker communication range.
 
-A bounty mission occurs when a player successfuly thief while docked on a station or planet.
+Destroying the ship completes the mission.
 
-Capturing is resolved the same way as thievery **Resolution**, then the ship must be delivered to a space station to claim the reward, at wich point the the bounty mission is cleared.
+***Reward*** 5 credits. (10 extra credits if player is already a **Pirate** or **Police** destroying a **Pirate**)
 
-Cargo on the thief can be moved to the capturing ship if space is available, and card mission if any is owned by capturer.
-While captured, thief cargo can be sold and missions claimed.
-On each of his turns the thief does a **3d4** roll, on any triplet he has the chance to escape.
-To actually escape he must defeat the capturer by rolling like thievery **Resolution**.
-If wins the thief escape from capture with cargo that was left on his ship, he plays a normal turn.
+#### Capture mission ####
 
-***Reward*** 20 credits.
+A capture mission occurs when a player successfuly capture another ship in order deliver to a space station to claim the reward, at wich point the the mission is cleared.
+Can become a Piracy mission or a Bounty mission.
+
+Capturing is the only way to have more than one mission card at a time.
+
+#### Pirary ####
+Piracy is a capture and deliver to a station of a non pirate ship
+
+The time the capture is attempted, a bounty mission is automatically issued against the capturer.
+
+***Reward*** 10 credits. (10 extra credits if player is already a **Pirate**)
+
+#### Bounty ####
+Bounty mission is a capature and delivery to a station a pirate ship
+
+A player when docked at a station can place a bounty mission against another player for a fee.
+* if target player is not **Pirate** the objective is to destroy the ship.
+* if target player is **Pirate** the objective is capture or destroy.
+The player the bounty is against, can retire the mission at a planet for the same cost. 
+
+***Reward*** 10 credits. (10 extra credits if player is already a **Police**)
+
+---
+
+### Player roles ###
+
+There are three roles:
+Trader:
+  A player becomes a Trader when he completes a non stolen Cargo mission.
+  This is an opt in role, player can decide not to change to this role.
+Pirate:
+  A player becomes a Pirate if he successfuly brives, attacks a non pirate player, thiefts or pirates a ship.
+  Placing a bounty mission on a non **Pirate** player aslo turn the role to **Pirate**
+Police:
+  A player becomes a Police if the successfuly delivers a Pirate to a station or if he destroys a pirate ship.
+  This is an opt in role, player can decide not to change to this role.
+Neutral:
+  A player becones Neutral role when being a Pirate is delivered to a station.
 
 ---
 
 ## 🎲 Turn Sequence
 
 When in space player runs a turn in space.
-When docked to a planet or space station, player can choose to run a normal turn in space to leave planet or station or can choose to stay docked and perform docked actions.
+When docked to a planet or space station, player can choose to run a normal turn in space to leave planet or station or can choose to stay docked and run a planet or station turn.
 
 ### 🎲 Turn Sequence in space
 
@@ -339,7 +411,7 @@ If dice combinations are correct, execute special events.
 
 ### Engineering Phase
 
-From the dice rolled choose up to three dice.
+From the dice rolled choose up to two dice.
 The accumulated valued must be completly used to increase or decrease ship variables.
 
  
@@ -347,15 +419,15 @@ The accumulated valued must be completly used to increase or decrease ship varia
 | -------- | ------------------------------------------------------------------------------------------ |
 | Distance | Adjust current distance. Each 1 point spent increases or decreases distance by 1.          |
 | Attack   | Set the active attack range and damage potential for the current turn.                     |
-| Shield   | Recover damaged shield points at a cost of 1 allocated point per 1 shield point recovered. |
-| Maneuver | Allocate rotation points for the turn.                                                     |
-| Comms    | Set active communication range for the turn.                                               |
+| Shield   | Recover damaged shield points at a cost of 1 engineering point per 1 shield point.         |
+
 
 Distance points are preserved from previous turn, all other turn variables points are cleared before assinging turn points. 
 
-
 > **Constraint:** None of these variables can surpass their maximum values defined by Ship Specs.
 > 
+
+**Power off** Instead of the avobe player can choose to pass the turn indicating a power off. In this case ship don't move, attack or trade and instead two points of hull damage and full shields are recovered.
 
 ### Action Phase
 
@@ -365,10 +437,13 @@ Player executes actions in any order in any combination.
 | ---------------- | ------------------------------------------------------------------------ |
 | 🚀 Move           | Fly the ship across the board using the distance set for this turn.      |
 | ⚔️ Attack         | Fire weapons at a valid target within arc and attack range.              |
-| 📡 Communications | Open a comms channel with another ship for trading, bribing or thievery. |
+| 📟 Communications | Open a comms channel with another ship for trading, bribing or thievery. |
 
 The ship must move the exact value of distance points set. 
 
+#### Thievery attempt
+
+If ships share the same tile or the other ship is within the comms range, the player can run a thievery mission against that ship.
 
 #### Docking into a space station
 
@@ -381,15 +456,11 @@ Docking sets all turn variables to 0.
 Docking to a planet not need exact distance match. player can discard any remaining move points.
 Docking sets all turn variables to 0.
 
-#### Thievery
-
-If ships share the same tile or the other ship is within the comms range, the player can run a thievery mission against that ship.
-
 ---
 
 ### 🎲 Turn Sequence in planet or station
 
-In this case player can do one of the following:
+In this case player can do any number of the following:
 
 | Action                  | Detail                                                                                        |
 | ----------------------- | --------------------------------------------------------------------------------------------- |
@@ -400,8 +471,23 @@ In this case player can do one of the following:
 | 🏆 Claim Mission Success | Deliver cargo or a captured ship to the designated destination to collect the mission reward. |
 | ⏹️ Pass                  | Pass the turn without doing any other action.                                                 |
 
-#### Thievery mission while at a planet or station
+#### Capturing attempt while at a planet or station
 
-If docked to the same planet or station as another ship, the player can run a thievery mission against that player.
+If docked to the same planet or station as another ship, the player can run a capturing attempt against that player.
+
+---
+
+## 🎯 Winning the game
+
+Earn as much credit as possible through trading, piracy, missions, or bounty hunting.
+
+The first player claiming his three global missions ends the game.
+The player with more accumulated credits is the winner.
+
+Once a player completes all its global missions the other players have an extra turn.
+
+---
+
+Fear not exploring, players will always have the chance to get back in play even after losing their ships.
 
 ---

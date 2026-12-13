@@ -584,7 +584,7 @@
             <p>Distribute exactly <strong style="color: var(--text-primary);">30 points</strong> among your ship specs.
                 Each spec defines a core capability of your vessel. <span
                     style="font-size: 0.85rem; color: var(--accent-cyan); display: block; margin-top: 0.25rem;">⚠️ Note:
-                    Distance cannot be higher than Hull.</span></p>
+                    Attack, Shield, and Distance cannot be higher than Hull.</span></p>
 
             <div class="builder-top">
                 <span
@@ -601,14 +601,14 @@
                     <span class="control-val" id="val-hull">5</span>
                 </div>
                 <div class="control-row">
-                    <span class="control-label">Shield (1–10)</span>
+                    <span class="control-label" id="label-shield">Shield (1–10)</span>
                     <div class="control-input-container">
                         <input type="range" id="input-shield" min="1" max="10" value="5">
                     </div>
                     <span class="control-val" id="val-shield">5</span>
                 </div>
                 <div class="control-row">
-                    <span class="control-label">Attack (1–10)</span>
+                    <span class="control-label" id="label-attack">Attack (1–10)</span>
                     <div class="control-input-container">
                         <input type="range" id="input-attack" min="1" max="10" value="5">
                     </div>
@@ -712,9 +712,28 @@
             load: document.getElementById('val-load')
         };
 
+        const specLabels = {
+            attack: document.getElementById('label-attack'),
+            shield: document.getElementById('label-shield'),
+            distance: document.getElementById('label-distance')
+        };
+
         const pointsStatus = document.getElementById('points-status');
 
         function updateSpecBuilder() {
+            const hullVal = parseInt(specInputs.hull.value, 10);
+
+            // Enforce that attack, shield, and distance cannot exceed hull
+            ['attack', 'shield', 'distance'].forEach(key => {
+                specInputs[key].max = hullVal;
+                if (parseInt(specInputs[key].value, 10) > hullVal) {
+                    specInputs[key].value = hullVal;
+                }
+                if (specLabels[key]) {
+                    specLabels[key].textContent = `${key.charAt(0).toUpperCase() + key.slice(1)} (1–${hullVal})`;
+                }
+            });
+
             let total = 0;
             const values = {};
 
@@ -739,13 +758,27 @@
             specValues.load.innerHTML = `${values.load} <span class="info-badge">Lvl ${loadLvl}</span>`;
 
             // Simple values
-            specValues.attack.textContent = values.attack;
-            specValues.shield.textContent = values.shield;
             specValues.hull.textContent = values.hull;
             specValues.comms.textContent = values.comms;
 
-            // Distance value display & constraint check
+            // Attack, Shield, Distance value display & constraint check
+            const isAttackValid = values.attack <= values.hull;
+            const isShieldValid = values.shield <= values.hull;
             const isDistanceValid = values.distance <= values.hull;
+            const areSpecsValid = isAttackValid && isShieldValid && isDistanceValid;
+
+            if (isAttackValid) {
+                specValues.attack.textContent = values.attack;
+            } else {
+                specValues.attack.innerHTML = `${values.attack} <span class="info-badge" style="background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border-color: var(--accent-red); font-size: 0.75rem;">&gt; Hull (${values.hull})</span>`;
+            }
+
+            if (isShieldValid) {
+                specValues.shield.textContent = values.shield;
+            } else {
+                specValues.shield.innerHTML = `${values.shield} <span class="info-badge" style="background: rgba(239, 68, 68, 0.15); color: var(--accent-red); border-color: var(--accent-red); font-size: 0.75rem;">&gt; Hull (${values.hull})</span>`;
+            }
+
             if (isDistanceValid) {
                 specValues.distance.textContent = values.distance;
             } else {
@@ -755,14 +788,19 @@
             // Points status badge
             pointsStatus.className = 'badge-status';
 
-            if (total === 30 && isDistanceValid) {
+            const invalidSpecs = [];
+            if (!isAttackValid) invalidSpecs.push('Attack');
+            if (!isShieldValid) invalidSpecs.push('Shield');
+            if (!isDistanceValid) invalidSpecs.push('Distance');
+
+            if (total === 30 && areSpecsValid) {
                 pointsStatus.classList.add('valid');
                 pointsStatus.textContent = `Allocated: ${total} / 30`;
             } else {
                 pointsStatus.classList.add('invalid');
                 let statusMsg = `Allocated: ${total} / 30`;
-                if (!isDistanceValid) {
-                    statusMsg += ' (Distance > Hull!)';
+                if (invalidSpecs.length > 0) {
+                    statusMsg += ` (${invalidSpecs.join(', ')} > Hull!)`;
                 } else if (total > 30) {
                     statusMsg += ' (Over Limit!)';
                 } else {
